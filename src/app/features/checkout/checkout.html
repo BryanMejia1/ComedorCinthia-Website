@@ -1,0 +1,71 @@
+<section class="page">
+  <header class="head">
+    <h1>Finalizar pedido</h1>
+    <a class="link" routerLink="/carrito">Volver al carrito</a>
+  </header>
+
+  <div class="grid" *ngIf="cart.items.length > 0; else empty">
+    <section class="form">
+      <label>
+        Nombre
+        <input [(ngModel)]="name" placeholder="Tu nombre" />
+      </label>
+
+      <label>
+        Teléfono
+        <input [(ngModel)]="phone" placeholder="Ej: 9999-9999" />
+      </label>
+
+      <label>
+        Tipo de servicio
+        <select [(ngModel)]="service">
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+      </label>
+
+      <label *ngIf="service === 'Delivery'">
+        Dirección (solo delivery)
+        <input [(ngModel)]="address" placeholder="Colonia, calle, referencia..." />
+      </label>
+
+      <label>
+        Hora aproximada (opcional)
+        <input [(ngModel)]="time" placeholder="Ej: 12:30 PM" />
+      </label>
+
+      <label>
+        Notas (opcional)
+        <textarea [(ngModel)]="notes" placeholder="Sin cebolla, extra salsa..."></textarea>
+      </label>
+
+      <button class="btn" (click)="openWhatsApp()">
+        Enviar pedido por WhatsApp
+      </button>
+
+      <p class="hint">Se abrirá WhatsApp con el pedido listo para enviar.</p>
+    </section>
+
+    <aside class="sum">
+      <h3>Resumen</h3>
+
+      <div class="line" *ngFor="let x of cart.items">
+        <span>{{ x.qty }} × {{ x.product.name }}</span>
+        <strong>L {{ x.qty * x.product.price }}</strong>
+      </div>
+
+      <hr />
+
+      <div class="total">
+        <span>Total</span>
+        <strong>L {{ cart.subtotal() }}</strong>
+      </div>
+    </aside>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">
+      <p>No tienes productos en el carrito.</p>
+      <a class="btn ghost" routerLink="/menu">Ir al menú</a>
+    </div>
+  </ng-template>
+</section>

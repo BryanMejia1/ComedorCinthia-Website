@@ -1,0 +1,53 @@
+.footer {
+  margin-top: 40px;
+  background: #111827;
+  color: #f3f4f6;
+  padding-top: 40px;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .footer__container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.footer__brand h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.footer__section h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.footer__section p,
+.footer__section a {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #d1d5db;
+  text-decoration: none;
+  display: block;
+}
+
+.footer__section a:hover {
+  color: #ffffff;
+}
+
+.footer__bottom {
+  margin-top: 30px;
+  padding: 15px 16px;
+  text-align: center;
+  background: #0f172a;
+  font-size: 13px;
+  color: #9ca3af;
+}

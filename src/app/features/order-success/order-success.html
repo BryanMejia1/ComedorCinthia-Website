@@ -1,0 +1,21 @@
+<section class="page">
+  <div class="card" *ngIf="ok; else nope">
+    <h1>✅ Pedido preparado</h1>
+    <p class="muted">
+      Tu pedido ya está listo en WhatsApp. Si necesitas cambiar algo, escríbenos.
+    </p>
+
+    <div class="actions">
+      <button class="btn" (click)="clear()">Vaciar carrito</button>
+      <a class="btn ghost" routerLink="/menu">Volver al menú</a>
+    </div>
+  </div>
+
+  <ng-template #nope>
+    <div class="card">
+      <h1>Pedido</h1>
+      <p class="muted">No hay un pedido reciente.</p>
+      <a class="btn" routerLink="/menu">Ir al menú</a>
+    </div>
+  </ng-template>
+</section>

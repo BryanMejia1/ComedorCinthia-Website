@@ -1,0 +1,25 @@
+<section class="product" *ngIf="product as p">
+
+  <a routerLink="/menu" class="back">← Volver</a>
+
+  <div class="layout">
+    <div class="image">
+      <img [src]="p.imageUrl" [alt]="p.name">
+    </div>
+
+    <div class="info">
+      <h1>{{ p.name }}</h1>
+      <p class="desc">{{ p.description }}</p>
+
+      <div class="price">L {{ p.price }}</div>
+
+      <div class="qty-box">
+        <label>Cantidad</label>
+        <input type="number" min="1" [(ngModel)]="qty">
+      </div>
+
+      <button class="btn" (click)="add()">Agregar al carrito</button>
+    </div>
+  </div>
+
+</section>

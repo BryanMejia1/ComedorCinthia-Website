@@ -1,0 +1,24 @@
+.page{display:flex;justify-content:center;padding:18px}
+.card{
+  width:min(640px, 100%);
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  padding:16px;
+  background:#fff;
+}
+h1{margin:0 0 8px;font-size:clamp(22px,2.4vw,30px);font-weight:900}
+.muted{color:#6b7280;margin:0 0 14px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #111827;
+  background:#111827;
+  color:#fff;
+  font-weight:900;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+}
+.ghost{background:#fff;color:#111827}

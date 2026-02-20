@@ -1,0 +1,56 @@
+<section class="page cart-page">
+  <header class="head cart-head">
+    <h1>Carrito</h1>
+    <a class="link" routerLink="/menu">Seguir pidiendo</a>
+  </header>
+
+  <div class="empty" *ngIf="cart.items.length === 0">
+    <p>Tu carrito está vacío.</p>
+    <a class="btn primary" routerLink="/menu">Ir al menú</a>
+  </div>
+
+  <div class="grid cart-grid" *ngIf="cart.items.length > 0">
+    <section class="list cart-list">
+      <article class="item cart-item" *ngFor="let x of cart.items">
+        <div class="left cart-left">
+          <strong class="title">{{ x.product.name }}</strong>
+          <small class="muted">L {{ x.product.price }} c/u</small>
+        </div>
+
+        <div class="mid cart-mid">
+          <label class="mini">Cantidad</label>
+          <input
+            class="qty"
+            type="number"
+            min="1"
+            [value]="x.qty"
+            (change)="cart.setQty(x.product.id, +$any($event.target).value)"
+          />
+        </div>
+
+        <div class="right cart-right">
+          <div class="lineTotal">
+            <span class="mini">Subtotal</span>
+            <strong>L {{ x.qty * x.product.price }}</strong>
+          </div>
+
+          <button class="remove" (click)="cart.remove(x.product.id)">Quitar</button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="sum cart-sum">
+      <h3>Resumen</h3>
+
+      <div class="row">
+        <span>Total</span>
+        <strong>L {{ cart.subtotal() }}</strong>
+      </div>
+
+      <a class="btn primary" routerLink="/checkout">Continuar</a>
+      <button class="btn ghost" (click)="cart.clear()">Vaciar carrito</button>
+
+      <p class="hint">El pedido se enviará por WhatsApp.</p>
+    </aside>
+  </div>
+</section>

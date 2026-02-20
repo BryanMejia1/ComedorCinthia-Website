@@ -1,0 +1,60 @@
+<section class="page">
+  <header class="page__head">
+    <h1 class="page__title">Menú</h1>
+
+    <div class="page__tools">
+      <input
+        class="search"
+        type="search"
+        placeholder="Buscar plato..."
+        (input)="setQuery($any($event.target).value)"
+      />
+      <a class="page__link" routerLink="/info">Información</a>
+    </div>
+  </header>
+
+  <div class="chips">
+    <button
+      class="chip"
+      *ngFor="let c of categories"
+      [class.on]="cat() === c"
+      (click)="setCat(c)"
+      type="button"
+    >
+      {{ c }}
+    </button>
+  </div>
+
+  <section class="grid">
+    <article class="card" *ngFor="let p of filtered()">
+      <a class="card__media" [routerLink]="['/producto', p.id]">
+        <img [src]="p.imageUrl" [alt]="p.name" loading="lazy" />
+      </a>
+
+      <div class="card__body">
+        <div class="card__top">
+          <h3 class="card__title">
+            <a [routerLink]="['/producto', p.id]">{{ p.name }}</a>
+          </h3>
+          <span class="card__price">L {{ p.price }}</span>
+        </div>
+
+       <!-- <p class="card__desc">{{ p.description }}</p> -->
+
+        <div class="card__actions">
+          <span class="pill" [class.pill--off]="!p.available">
+            {{ p.available ? 'Disponible' : 'Agotado' }}
+          </span>
+
+          <button class="btn" [disabled]="!p.available" (click)="add(p)">
+            Agregar
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <p class="empty" *ngIf="filtered().length === 0">
+    No se encontraron resultados.
+  </p>
+</section>

@@ -1,0 +1,23 @@
+<header class="navbar">
+  <div class="navbar__container">
+    
+    <a class="navbar__brand" routerLink="/info">🍽️ Comedor Cinthia</a>
+
+    <!-- Botón hamburguesa -->
+    <button class="navbar__toggle" (click)="toggle()">
+      ☰
+    </button>
+
+    <nav class="navbar__links" [class.open]="isOpen()">
+      <a routerLink="/menu" routerLinkActive="active" (click)="toggle()">Menú</a>
+      <a routerLink="/info" routerLinkActive="active" (click)="toggle()">Información</a>
+     <a routerLink="/carrito" routerLinkActive="active" class="cart">
+       Carrito
+        <ng-container *ngIf="(count$ | async) as c">
+        <span class="badge" *ngIf="c > 0">{{ c }}</span>
+         </ng-container>
+      </a>
+    </nav>
+
+  </div>
+</header>
